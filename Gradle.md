@@ -68,3 +68,105 @@ dependencies {
    실행 가능한 태스크 목록을 확인한다.
 
 ---
+
+### Android에서 Gradle의 역할
+
+---
+
+####1. **빌드 자동화**
+Gradle은 컴파일부터 APK 생성까지 자동으로 수행한다.
+
+**예시:**
+```bash
+# 디버그용 APK 빌드
+gradle assembleDebug
+# 릴리스용 APK 빌드
+gradle assembleRelease
+```
+
+---
+
+#### 2. **의존성 관리**
+Gradle은 필요한 라이브러리를 중앙 저장소에서 다운로드하여 프로젝트에 추가한다.
+
+**예시:**
+```groovy
+dependencies {
+    implementation 'com.squareup.retrofit2:retrofit:2.9.0' // 네트워크 라이브러리 추가
+    implementation 'androidx.recyclerview:recyclerview:1.2.1' // RecyclerView 라이브러리 추가
+}
+```
+
+---
+
+#### 3. **빌드 환경 설정**
+디버그/릴리스 등 빌드 타입에 따라 설정을 분리하여 관리한다.
+
+**예시:**
+```groovy
+android {
+    buildTypes {
+        debug {
+            applicationIdSuffix ".debug"
+            debuggable true
+        }
+        release {
+            minifyEnabled true // 코드 난독화 활성화
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+}
+```
+
+---
+
+#### 4. **리소스 최적화**
+Gradle은 빌드 중 불필요한 리소스를 제거하거나 압축하여 앱 크기를 줄인다.
+
+**예시:**
+```groovy
+android {
+    buildTypes {
+        release {
+            shrinkResources true // 사용하지 않는 리소스 제거
+            minifyEnabled true   // 코드 난독화 활성화
+        }
+    }
+}
+```
+
+---
+
+#### 5. **멀티 모듈 관리**
+Gradle은 프로젝트를 여러 모듈로 나누어 관리하며, 모듈 간 의존성을 설정할 수 있다.
+
+**예시:**
+```groovy
+// app 모듈의 build.gradle
+dependencies {
+    implementation project(':library') // library 모듈 추가
+}
+```
+
+---
+
+#### 6. **CI/CD 통합**
+Gradle은 Jenkins, GitHub Actions와 같은 CI/CD 시스템에서 빌드 작업을 실행한다.
+
+**예시 (GitHub Actions):**
+```yaml
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v2
+    - name: Set up JDK
+      uses: actions/setup-java@v3
+      with:
+        distribution: 'zulu'
+        java-version: '11'
+    - name: Build with Gradle
+      run: ./gradlew build
+```
+
+---
