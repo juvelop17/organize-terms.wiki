@@ -72,8 +72,6 @@ dependencies {
 
 ## **Android에서 Gradle의 역할**
 
----
-
 ### **1. 빌드 자동화**
 Gradle은 컴파일부터 APK 생성까지 자동으로 수행한다.
 
@@ -85,8 +83,6 @@ gradle assembleDebug
 gradle assembleRelease
 ```
 
----
-
 ### **2. 의존성 관리**
 Gradle은 필요한 라이브러리를 중앙 저장소에서 다운로드하여 프로젝트에 추가한다.
 
@@ -97,8 +93,6 @@ dependencies {
     implementation 'androidx.recyclerview:recyclerview:1.2.1' // RecyclerView 라이브러리 추가
 }
 ```
-
----
 
 ### **3. 빌드 환경 설정**
 디버그/릴리스 등 빌드 타입에 따라 설정을 분리하여 관리한다.
@@ -119,8 +113,6 @@ android {
 }
 ```
 
----
-
 ### **4. 리소스 최적화**
 Gradle은 빌드 중 불필요한 리소스를 제거하거나 압축하여 앱 크기를 줄인다.
 
@@ -136,8 +128,6 @@ android {
 }
 ```
 
----
-
 ### **5. 멀티 모듈 관리**
 Gradle은 프로젝트를 여러 모듈로 나누어 관리하며, 모듈 간 의존성을 설정할 수 있다.
 
@@ -148,8 +138,6 @@ dependencies {
     implementation project(':library') // library 모듈 추가
 }
 ```
-
----
 
 ### **6. CI/CD 통합**
 Gradle은 Jenkins, GitHub Actions와 같은 CI/CD 시스템에서 빌드 작업을 실행한다.
