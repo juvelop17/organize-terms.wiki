@@ -31,10 +31,10 @@ Gradle은 소프트웨어 개발 프로젝트에서 빌드, 테스트, 배포 �
    복잡한 빌드 요구 사항에 맞게 쉽게 확장 가능
 
 2. **성능**  
-   Incremental Build(증분 빌드)와 캐싱을 통해 빠른 빌드.
+   Incremental Build(증분 빌드)와 캐싱을 통해 빠른 빌드
 
 3. **다양한 지원**  
-   Java뿐만 아니라 Kotlin, Scala 등 여러 언어를 지원.
+   Java뿐만 아니라 Kotlin, Scala 등 여러 언어를 지원
 
 ---
 
